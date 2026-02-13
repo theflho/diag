@@ -1,0 +1,74 @@
+{
+  "dossiers_dpe": [
+    {
+      "reference_dossier": "25/IMO/5899",
+      "adresse": "63 BOULEVARD DE LA MARNE, 76000 ROUEN",
+      "type_bien": "Appartement (Lot 13)",
+      "donnees_entree_3CL": {
+        "murs_donnees": [
+          {
+            "nom": "Mur 1 Sud",
+            "surface_mesuree_m2": 35.08,
+            "type_adjacence": "Extérieur",
+            "materiau": "Mur en briques pleines simples"
+          },
+          {
+            "nom": "Mur 6 Ouest",
+            "surface_mesuree_m2": 20.86,
+            "type_adjacence": "Extérieur",
+            "materiau": "Inconnu (à structure lourde)",
+            "isolation": "Inconnue"
+          }
+        ],
+        "menuiseries": {
+          "gaz_remplissage": "Argon/Krypton",
+          "positionnement": "Au nu intérieur",
+          "largeur_dormant_cm": 5,
+          "masques_proches": "Absence de masque proche"
+        },
+        "parois_aiu": {
+          "etat_isolation": "Non isolé"
+        },
+        "ventilation": {
+          "type": "Ventilation par ouverture des fenêtres (Naturelle)"
+        },
+        "chauffage": {
+          "type_emetteur": "Autres émetteurs à effet joule",
+          "annee_installation": "Inconnue"
+        }
+      }
+    },
+    {
+      "reference_dossier": "2025/8154/VIE",
+      "adresse": "2244 Chem. de Clères, 76230 BOIS GUILLAUME",
+      "type_bien": "Maison Individuelle",
+      "annee_construction": "Avant 1948",
+      "donnees_entree_3CL": {
+        "surface_reference_m2": 78.06
+      }
+    },
+    {
+      "reference_dossier": "2026/8745/DEL",
+      "adresse": "24 Square Allen, 76230 Bois-Guillaume",
+      "type_bien": "Maison Individuelle",
+      "annee_construction": "1989-2000",
+      "donnees_entree_3CL": {
+        "surface_reference_m2": 160.68,
+        "caracteristiques_confort_ete": {
+          "traversant": true,
+          "toiture_isolee": true
+        },
+        "ventilation": {
+          "type": "VMC Simple Flux Auto réglable (après 2012)"
+        },
+        "chauffage": {
+          "energie_principale": "Électrique",
+          "energie_secondaire": "Bois"
+        },
+        "eau_chaude_sanitaire": {
+          "energie": "Électrique"
+        }
+      }
+    }
+  ]
+}

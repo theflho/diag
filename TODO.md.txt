@@ -1,0 +1,120 @@
+Ce fichier servira de "Prompt Séquentiel" pour piloter Claude Code étape par étape.
+
+Plan d'Implémentation du Moteur 3CL-DPE
+Phase 0 : Initialisation
+[ ] Analyse des besoins : Lire le README et poser les questions de clarification (voir section Interaction Guidelines).
+
+Phase 1 : Fondations et Typage
+[ ] Définir les interfaces de données (Inputs)
+
+Créer BuildingEnvelope (murs, toits, sols, baies, ponts thermiques).
+
+Créer EnergySystems (chauffage, ECS, ventilation, photovoltaïque).
+
+Créer ClimateContext (zone climatique, altitude).
+
+[ ] Digitaliser les données statiques (Constants)
+
+[ ] Créer les tables climatiques (H1a, H1b... H3) avec Températures mensuelles et Insolation (Irradiance).
+
+[ ] Créer les tables de DH (Degrés-Heures base 19) par zone et altitude.
+
+[ ] Créer la matrice des tarifs énergétiques (Formules de lissage 2021).
+
+Phase 2 : Enveloppe et Déperditions (Le "GV")
+[ ] Calcul des U (Parois Opaques)
+
+Implémenter la logique b (coefficient de réduction) pour les locaux non chauffés (LNC).
+
+Implémenter le calcul de U (mur ancien vs mur isolé).
+
+[ ] Calcul des U_w (Menuiseries)
+
+Calculer Uw à partir de Ug (vitrage) et Uf (cadre).
+
+Implémenter le calcul de Ujn (impact des volets/fermetures).
+
+[ ] Calcul des Ponts Thermiques
+
+Fonction de sommation des Psi * L.
+
+[ ] Ventilation (DR)
+
+Implémenter le calcul des déperditions aérauliques (Hvent + Hperm).
+
+Attention : Vérifier les débits par défaut pour "Ventilation par ouverture de fenêtre" (Oct 2021 update).
+
+[ ] Assemblage
+
+Créer la fonction calculateGV() qui somme tout.
+
+Phase 3 : Besoins Énergétiques (B)
+[ ] Apports Gratuits
+
+Calculer la Surface Sud Équivalente (Sse) incluant masques et orientation.
+
+Règle Oct 2021 : Exclure les petites baies (<0.7m²) du calcul fin des masques solaires.
+
+[ ] Inertie et Facteur d'Utilisation
+
+Implémenter le calcul de l'inertie (Lourde/Moyenne/Légère).
+
+Coder la formule du facteur d'utilisation des apports (η).
+
+[ ] Calcul Mensuel des Besoins (Chauffage)
+
+Implémenter la boucle mensuelle (Mois 1 à 12).
+
+Appliquer la règle : Décembre = 24 jours d'occupation.
+
+Sortie : Bch (Besoin chauffage).
+
+[ ] Besoins ECS et Froid
+
+Coder la formule forfaitaire ECS (N_adeq basé sur S_hab).
+
+Coder le besoin de froid (seuil 28°C).
+
+Phase 4 : Systèmes et Consommations (C)
+[ ] Rendements Chauffage
+
+Implémenter les moteurs de rendements : Rg (Génération), Re (Émission), Rd (Distribution), Rr (Régulation).
+
+Complexe : Coder l'interpolation du rendement des chaudières selon le taux de charge (Tch).
+
+Coder la matrice des SCOP pour les PAC.
+
+[ ] Consommation Finale
+
+Formule : Cef = Besoins / (Rg * Re * Rd * Rr).
+
+Ajouter les consommations des auxiliaires (Ventilateurs, circulateurs).
+
+[ ] Photovoltaïque
+
+Calculer la production P_pv.
+
+Implémenter la règle d'autoconsommation (soustraction plafonnée).
+
+Phase 5 : Sorties et Valorisation
+[ ] Conversion Primaire & GES
+
+Appliquer coef 2.3 pour élec, 1.0 pour les autres.
+
+Appliquer les facteurs d'émission GES.
+
+[ ] Algorithme de Classement
+
+Implémenter la logique "Double Seuil" (prendre le pire entre Énergie et Climat).
+
+[ ] Estimation des Coûts
+
+Coder les fonctions affines par tranche pour Gaz et Élec.
+
+Phase 6 : Tests de Validation
+[ ] Créer un "Cas Test Maison 1970" (Non isolée).
+
+[ ] Créer un "Cas Test Appartement 2010" (Tout électrique).
+
+[ ] Vérifier la cohérence des résultats avec les moteurs existants ou les exemples de l'ADEME.
+
