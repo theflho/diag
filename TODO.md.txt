@@ -1,120 +1,110 @@
-Ce fichier servira de "Prompt Séquentiel" pour piloter Claude Code étape par étape.
+Ce plan de travail guide la conversion du code TypeScript existant en une application CLI autonome (Single Executable Application) avec surveillance de fichier en temps réel.
 
-Plan d'Implémentation du Moteur 3CL-DPE
-Phase 0 : Initialisation
-[ ] Analyse des besoins : Lire le README et poser les questions de clarification (voir section Interaction Guidelines).
+1. Initialisation de l'Infrastructure de Build
+[ ] Initialiser le projet et dépendances
 
-Phase 1 : Fondations et Typage
-[ ] Définir les interfaces de données (Inputs)
+Créer package.json si inexistant.
 
-Créer BuildingEnvelope (murs, toits, sols, baies, ponts thermiques).
+Installer les dépendances Runtime : react, ink, chokidar, zod (pour validation).
 
-Créer EnergySystems (chauffage, ECS, ventilation, photovoltaïque).
+Installer les dépendances Dev : typescript, esbuild, postject, @types/react, @types/node, @types/ink.
 
-Créer ClimateContext (zone climatique, altitude).
+[ ] Configurer TypeScript
 
-[ ] Digitaliser les données statiques (Constants)
+Créer tsconfig.json avec "moduleResolution": "node16", "jsx": "react-jsx".
 
-[ ] Créer les tables climatiques (H1a, H1b... H3) avec Températures mensuelles et Insolation (Irradiance).
+S'assurer que les types sont stricts ("strict": true) pour sécuriser le moteur DPE.
 
-[ ] Créer les tables de DH (Degrés-Heures base 19) par zone et altitude.
+[ ] Configurer le script de Bundling (Esbuild)
 
-[ ] Créer la matrice des tarifs énergétiques (Formules de lissage 2021).
+Créer scripts/build.js.
 
-Phase 2 : Enveloppe et Déperditions (Le "GV")
-[ ] Calcul des U (Parois Opaques)
+Configurer esbuild pour :
 
-Implémenter la logique b (coefficient de réduction) pour les locaux non chauffés (LNC).
+Entrée : src/index.tsx (point d'entrée CLI).
 
-Implémenter le calcul de U (mur ancien vs mur isolé).
+Sortie : dist/bundle.js.
 
-[ ] Calcul des U_w (Menuiseries)
+Format : cjs (CommonJS est requis pour Node SEA).
 
-Calculer Uw à partir de Ug (vitrage) et Uf (cadre).
+Platform : node.
 
-Implémenter le calcul de Ujn (impact des volets/fermetures).
+Externaliser : fsevents (dépendance optionnelle de chokidar qui peut poser problème au bundling).
 
-[ ] Calcul des Ponts Thermiques
+2. Refactoring et Adaptation du Moteur 3CL
+[ ] Isoler la logique métier
 
-Fonction de sommation des Psi * L.
+Extraire le moteur de calcul dans src/engine/calculator.ts.
 
-[ ] Ventilation (DR)
+S'assurer que la fonction principale est pure : calculate(input: DPEInput): DPEResult.
 
-Implémenter le calcul des déperditions aérauliques (Hvent + Hperm).
+Supprimer tout console.log interne au moteur.
 
-Attention : Vérifier les débits par défaut pour "Ventilation par ouverture de fenêtre" (Oct 2021 update).
+[ ] Validation des Données
 
-[ ] Assemblage
+Définir un schéma Zod correspondant à la structure de donnees_test_3cl.json.
 
-Créer la fonction calculateGV() qui somme tout.
+Implémenter une gestion d'erreur robuste : si le JSON est malformé, le moteur doit renvoyer une erreur typée, pas crasher.
 
-Phase 3 : Besoins Énergétiques (B)
-[ ] Apports Gratuits
+3. Création de l'Interface Terminal (TUI) avec Ink
+[ ] Composant Racine (<App />)
 
-Calculer la Surface Sud Équivalente (Sse) incluant masques et orientation.
+Gérer l'état local : inputData, result, status ('idle', 'loading', 'error'), errorMessage.
 
-Règle Oct 2021 : Exclure les petites baies (<0.7m²) du calcul fin des masques solaires.
+[ ] Composant de Surveillance (useFileWatcher)
 
-[ ] Inertie et Facteur d'Utilisation
+Créer un hook personnalisé qui instancie chokidar.
 
-Implémenter le calcul de l'inertie (Lourde/Moyenne/Légère).
+Surveiller ./donnees_test_3cl.json.
 
-Coder la formule du facteur d'utilisation des apports (η).
+Implémenter un debounce de 200ms.
 
-[ ] Calcul Mensuel des Besoins (Chauffage)
+À chaque événement change, lire le fichier, parser le JSON, et mettre à jour l'état de <App />.
 
-Implémenter la boucle mensuelle (Mois 1 à 12).
+[ ] Composants d'Affichage DPE
 
-Appliquer la règle : Décembre = 24 jours d'occupation.
+<Header /> : Titre et statut du watcher (ex: "🟢 En écoute...").
 
-Sortie : Bch (Besoin chauffage).
+<EtiquetteDPE /> : Afficher la classe (A, B... G) avec la couleur de fond correspondante (Vert -> Rouge).
 
-[ ] Besoins ECS et Froid
+<DetailsTable /> : Tableau affichant CEP (kWh/m²/an) et GES (kgCO₂/m²/an).
 
-Coder la formule forfaitaire ECS (N_adeq basé sur S_hab).
+Intégrer la logique "Double Seuil" : afficher explicitement quelle valeur détermine la classe finale.
 
-Coder le besoin de froid (seuil 28°C).
+4. Configuration SEA (Single Executable Application)
+[ ] Configuration SEA
 
-Phase 4 : Systèmes et Consommations (C)
-[ ] Rendements Chauffage
+Créer sea-config.json.
 
-Implémenter les moteurs de rendements : Rg (Génération), Re (Émission), Rd (Distribution), Rr (Régulation).
+Définir "main": "dist/bundle.js".
 
-Complexe : Coder l'interpolation du rendement des chaudières selon le taux de charge (Tch).
+Définir "output": "dist/sea-prep.blob".
 
-Coder la matrice des SCOP pour les PAC.
+Activer "disableExperimentalSEAWarning": true.
 
-[ ] Consommation Finale
+[ ] Script d'Assemblage Final
 
-Formule : Cef = Besoins / (Rg * Re * Rd * Rr).
+Ajouter un script npm run package qui exécute en séquence :
 
-Ajouter les consommations des auxiliaires (Ventilateurs, circulateurs).
+node scripts/build.js (Bundling).
 
-[ ] Photovoltaïque
+node --experimental-sea-config sea-config.json (Génération Blob).
 
-Calculer la production P_pv.
+cp $(command -v node) dist/dpe-cli (Copie du binaire Node).
 
-Implémenter la règle d'autoconsommation (soustraction plafonnée).
+npx postject dist/dpe-cli NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 (Injection).
 
-Phase 5 : Sorties et Valorisation
-[ ] Conversion Primaire & GES
+[ ] Signature (MacOS/Windows)
 
-Appliquer coef 2.3 pour élec, 1.0 pour les autres.
+Ajouter étape codesign --remove-signature avant injection et codesign --sign - après injection (pour macOS).
 
-Appliquer les facteurs d'émission GES.
+5. Validation et Livraison
+[ ] Test End-to-End
 
-[ ] Algorithme de Classement
+Lancer l'exécutable généré.
 
-Implémenter la logique "Double Seuil" (prendre le pire entre Énergie et Climat).
+Modifier le fichier JSON dans un éditeur externe.
 
-[ ] Estimation des Coûts
+Vérifier que l'interface CLI se met à jour instantanément.
 
-Coder les fonctions affines par tranche pour Gaz et Élec.
-
-Phase 6 : Tests de Validation
-[ ] Créer un "Cas Test Maison 1970" (Non isolée).
-
-[ ] Créer un "Cas Test Appartement 2010" (Tout électrique).
-
-[ ] Vérifier la cohérence des résultats avec les moteurs existants ou les exemples de l'ADEME.
-
+Introduire une syntaxe JSON invalide et vérifier que l'app affiche l'erreur sans s'arrêter.

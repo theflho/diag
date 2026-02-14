@@ -3,15 +3,28 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node dist/bundle.mjs",
+    "dev": "npx tsx src/index.tsx",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "package": "node scripts/build.js && node --experimental-sea-config sea-config.json && cp \"$(command -v node)\" dist/dpe-cli.exe && npx postject dist/dpe-cli.exe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@types/node": "^25.2.3",
+    "@types/react": "^19.2.14",
+    "esbuild": "^0.27.3",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0",
+    "ink": "^6.7.0",
+    "react": "^19.2.4",
+    "zod": "^4.3.6"
   }
 }

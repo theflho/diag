@@ -1,73 +1,194 @@
 {
-  "dossiers_dpe": [
+  "export_date": "2025-11-06",
+  "standard": "3CL-DPE-2021",
+  "source_documents": [
+    "2026 8745 DEL SABRE Christopher.pdf",
+    "2025 8154 VIE MONTIER.pdf"
+  ],
+  "lots": [
     {
-      "reference_dossier": "25/IMO/5899",
-      "adresse": "63 BOULEVARD DE LA MARNE, 76000 ROUEN",
-      "type_bien": "Appartement (Lot 13)",
-      "donnees_entree_3CL": {
-        "murs_donnees": [
+      "id_lot": "LOT_1_MARNE",
+      "adresse": {
+        "voie": "63 BOULEVARD DE LA MARNE",
+        "code_postal": "76000",
+        "commune": "ROUEN"
+      },
+      "caracteristiques_generales": {
+        "type_batiment": "APPARTEMENT",
+        "annee_construction": "1947",
+        "surface_habitable": 55.0,
+        "hauteur_sous_plafond": 2.50,
+        "inertie": "LOURDE"
+      },
+      "enveloppe": {
+        "murs": [
           {
-            "nom": "Mur 1 Sud",
-            "surface_mesuree_m2": 35.08,
-            "type_adjacence": "Extérieur",
-            "materiau": "Mur en briques pleines simples"
+            "id": "M1_SUD",
+            "orientation": "SUD",
+            "surface": 35.08,
+            "materiau": "BRIQUES_PLEINES",
+            "adjacence": "EXTERIEUR",
+            "isolation": "NON_ISOLE"
           },
           {
-            "nom": "Mur 6 Ouest",
-            "surface_mesuree_m2": 20.86,
-            "type_adjacence": "Extérieur",
-            "materiau": "Inconnu (à structure lourde)",
-            "isolation": "Inconnue"
+            "id": "M6_OUEST",
+            "orientation": "OUEST",
+            "surface": 20.86,
+            "materiau": "INCONNU_LOURD",
+            "adjacence": "EXTERIEUR",
+            "isolation": "INCONNUE"
           }
         ],
-        "menuiseries": {
-          "gaz_remplissage": "Argon/Krypton",
-          "positionnement": "Au nu intérieur",
-          "largeur_dormant_cm": 5,
-          "masques_proches": "Absence de masque proche"
-        },
-        "parois_aiu": {
-          "etat_isolation": "Non isolé"
-        },
+        "planchers": [
+          {
+            "type": "SUR_LOCAL_NON_CHAUFFE",
+            "surface": 55.0
+          }
+        ],
+        "baies": [
+          {
+            "orientation": "SUD",
+            "surface": 3.0,
+            "vitrage": "DOUBLE_ARGON",
+            "menuiserie": "PVC",
+            "dormant_cm": 5
+          },
+          {
+            "orientation": "SUD",
+            "surface": 1.5,
+            "vitrage": "DOUBLE_ARGON",
+            "menuiserie": "PVC",
+            "dormant_cm": 5
+          },
+          {
+            "orientation": "OUEST",
+            "surface": 1.5,
+            "vitrage": "DOUBLE_ARGON",
+            "menuiserie": "PVC",
+            "dormant_cm": 5
+          }
+        ]
+      },
+      "systemes": {
         "ventilation": {
-          "type": "Ventilation par ouverture des fenêtres (Naturelle)"
+          "type": "OUVERTURE_FENETRES",
+          "annee_installation": 1947
         },
         "chauffage": {
-          "type_emetteur": "Autres émetteurs à effet joule",
-          "annee_installation": "Inconnue"
+          "type": "EFFET_JOULE",
+          "emetteur": "AUTRES_EMETTEURS_EFFET_JOULE",
+          "energie": "ELECTRICITE"
+        },
+        "ecs": {
+          "type": "BALLON_ELECTRIQUE_ACCUMULATION",
+          "volume": 200,
+          "annee_installation": 2019,
+          "energie": "ELECTRICITE"
         }
+      },
+      "resultats_dpe": {
+        "etiquette_energie": "D",
+        "conso_ep": 246,
+        "etiquette_climat": "D",
+        "emission_ges": 41
       }
     },
     {
-      "reference_dossier": "2025/8154/VIE",
-      "adresse": "2244 Chem. de Clères, 76230 BOIS GUILLAUME",
-      "type_bien": "Maison Individuelle",
-      "annee_construction": "Avant 1948",
-      "donnees_entree_3CL": {
-        "surface_reference_m2": 78.06
+      "id_lot": "LOT_2_ALLEN",
+      "adresse": {
+        "voie": "24 SQUARE ALLEN",
+        "code_postal": "76230",
+        "commune": "BOIS-GUILLAUME"
+      },
+      "caracteristiques_generales": {
+        "type_batiment": "MAISON_INDIVIDUELLE",
+        "annee_construction": "1995",
+        "periode_construction": "1989-2000",
+        "surface_habitable": 160.68,
+        "hauteur_sous_plafond": 2.52,
+        "niveaux": 3
+      },
+      "enveloppe": {
+        "murs": [],
+        "planchers": [],
+        "toitures": [],
+        "ponts_thermiques": []
+      },
+      "systemes": {
+        "chauffage": {
+          "type": "EFFET_JOULE",
+          "energie": "ELECTRICITE"
+        },
+        "ecs": {
+          "type": "BALLON_ELECTRIQUE_ACCUMULATION",
+          "volume": 300,
+          "annee": 2016,
+          "energie": "ELECTRICITE"
+        },
+        "ventilation": {
+          "type": "VMC_SF_AUTO_RECENTE",
+          "annee": 2020
+        }
+      },
+      "resultats_dpe": {
+        "etiquette_energie": "D",
+        "conso_ep": 191
       }
     },
     {
-      "reference_dossier": "2026/8745/DEL",
-      "adresse": "24 Square Allen, 76230 Bois-Guillaume",
-      "type_bien": "Maison Individuelle",
-      "annee_construction": "1989-2000",
-      "donnees_entree_3CL": {
-        "surface_reference_m2": 160.68,
-        "caracteristiques_confort_ete": {
-          "traversant": true,
-          "toiture_isolee": true
-        },
+      "id_lot": "LOT_3_CLERES",
+      "adresse": {
+        "voie": "2244 CHEM. DE CLERES",
+        "code_postal": "76230",
+        "commune": "BOIS-GUILLAUME"
+      },
+      "caracteristiques_generales": {
+        "type_batiment": "MAISON_INDIVIDUELLE",
+        "annee_construction": "1875",
+        "surface_habitable": 78.06,
+        "hauteur_sous_plafond": 2.57,
+        "inertie": "TRES_LOURDE"
+      },
+      "enveloppe": {
+        "murs": [
+          {
+            "id": "M_PIERRE",
+            "materiau": "PIERRE",
+            "surface_totale_groupe": 77.88,
+            "isolation": "NON_ISOLE"
+          },
+          {
+            "id": "M_BETON_EXTENSION",
+            "materiau_base": "BLOC_BETON",
+            "epaisseur_structure": 25,
+            "isolation": {
+              "presence": true,
+              "type": "ITI",
+              "epaisseur": 12
+            }
+          }
+        ],
+        "baies": []
+      },
+      "systemes": {
         "ventilation": {
-          "type": "VMC Simple Flux Auto réglable (après 2012)"
+          "type": "VMC_SF_HYGRO_A",
+          "annee": 2019
         },
         "chauffage": {
-          "energie_principale": "Électrique",
-          "energie_secondaire": "Bois"
+          "type": "PAC_AIR_EAU",
+          "energie": "ELECTRICITE"
         },
-        "eau_chaude_sanitaire": {
-          "energie": "Électrique"
+        "ecs": {
+          "type": "BALLON_ELECTRIQUE",
+          "volume": 150,
+          "annee": 2020,
+          "energie": "ELECTRICITE"
         }
+      },
+      "resultats_dpe": {
+        "etiquette_energie": "D",
+        "conso_ep": 218
       }
     }
   ]
